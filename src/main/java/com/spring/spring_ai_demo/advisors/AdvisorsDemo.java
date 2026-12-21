@@ -3,6 +3,9 @@ package com.spring.spring_ai_demo.advisors;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.SafeGuardAdvisor;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
+import org.springframework.ai.chat.memory.ChatMemoryRepository;
+import org.springframework.ai.chat.memory.MessageWindowChatMemory;
+import org.springframework.ai.session.InMemorySessionRepository;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -107,6 +110,14 @@ public class AdvisorsDemo {
                 .stream()
                 .content();
     }
+
+
+
+
+    //ChatMemoryRepository -> SessionMemory
+    //MessageWindowChatMemory
+    //ChatMemoryDemo
+    //InMemoryChatMemoryRepository
 
 
 }

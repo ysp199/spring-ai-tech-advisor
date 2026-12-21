@@ -1,6 +1,7 @@
 package com.spring.spring_ai_demo.controller;
 
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.session.advisor.SessionAdvisors;
 import org.springframework.ai.chat.messages.AssistantMessage;
 import org.springframework.ai.chat.messages.Message;
 import org.springframework.ai.chat.messages.SystemMessage;
@@ -33,8 +34,8 @@ public class TechAdvisorController {
     @Value("classpath:/prompts/recipe-prompt.st")
     private Resource recipePrompt;
 
-    public TechAdvisorController(ChatClient chatClient, ChatClient.Builder chatClientBuilder) {
-        this.chatClient = chatClient;
+    public TechAdvisorController(ChatClient chatClient, ChatClient.Builder chatClientBuilder
+) {        this.chatClient = chatClient;
         this.chatClientWithDefaultPersona = chatClientBuilder.
                 defaultSystem("You are a master quiz maker. Create quizzes on any topic.")
                 .build();
@@ -133,4 +134,6 @@ public class TechAdvisorController {
                 .call()
                 .content();
     }
+
+
 }
