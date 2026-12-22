@@ -4,13 +4,18 @@ import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.SafeGuardAdvisor;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
 import org.springframework.ai.chat.client.advisor.api.Advisor;
+import org.springframework.ai.embedding.EmbeddingModel;
 import org.springframework.ai.session.EventFilter;
 import org.springframework.ai.session.SessionService;
 import org.springframework.ai.session.advisor.SessionAdvisors;
+import org.springframework.ai.vectorstore.SimpleVectorStore;
+import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
 import org.springframework.core.Ordered;
 
+import java.io.File;
 import java.util.List;
 
 
@@ -59,4 +64,13 @@ public class AiConfig {
 //                .memory(memory -> memory.eventFilter(EventFilter.lastN(20)))
 //                .build();
 //    }
+
+    @Bean
+    @Primary
+    public VectorStore localVectors(EmbeddingModel embedder) {
+        return SimpleVectorStore.builder(embedder).build();
+//        var cache = new File("vectors.json");
+//        if (cache.exists()) db.load(cache);
+//        return db;
+    }
 }
