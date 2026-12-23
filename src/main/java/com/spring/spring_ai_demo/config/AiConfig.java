@@ -65,12 +65,12 @@ public class AiConfig {
 //                .build();
 //    }
 
-    @Bean
-    @Primary
-    public VectorStore localVectors(EmbeddingModel embedder) {
-        return SimpleVectorStore.builder(embedder).build();
-//        var cache = new File("vectors.json");
-//        if (cache.exists()) db.load(cache);
-//        return db;
-    }
+//    @Bean
+//    @Primary
+//    public VectorStore localVectors(EmbeddingModel embedder) {
+//        return SimpleVectorStore.builder(embedder).build();
+////        var cache = new File("vectors.json");
+////        if (cache.exists()) db.load(cache);
+////        return db;
+//    }
 }
