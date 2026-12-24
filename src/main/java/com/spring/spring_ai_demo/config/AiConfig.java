@@ -22,16 +22,21 @@ import java.util.List;
 @Configuration
 public class AiConfig {
 
+//    @Bean
+//    public ChatClient chatClient(ChatClient.Builder builder, SessionService sessionService) {
+//        return builder
+//                .defaultAdvisors(
+//                        SessionAdvisors.builder(sessionService)
+//                                // Optional: Keep the last 20 messages in the active prompt window
+//                                .memory(memory -> memory.eventFilter(EventFilter.lastN(20)))
+//                                .build()
+//                )
+//                .build();
+//    }
+
     @Bean
-    public ChatClient chatClient(ChatClient.Builder builder, SessionService sessionService) {
-        return builder
-                .defaultAdvisors(
-                        SessionAdvisors.builder(sessionService)
-                                // Optional: Keep the last 20 messages in the active prompt window
-                                .memory(memory -> memory.eventFilter(EventFilter.lastN(20)))
-                                .build()
-                )
-                .build();
+    public ChatClient chatClient(ChatClient.Builder builder) {
+        return builder.build();
     }
 
     @Bean
@@ -67,10 +72,10 @@ public class AiConfig {
 
 //    @Bean
 //    @Primary
-//    public VectorStore localVectors(EmbeddingModel embedder) {
-//        return SimpleVectorStore.builder(embedder).build();
-////        var cache = new File("vectors.json");
-////        if (cache.exists()) db.load(cache);
-////        return db;
-//    }
+    public VectorStore localVectors(EmbeddingModel embedder) {
+        return SimpleVectorStore.builder(embedder).build();
+//        var cache = new File("vectors.json");
+//        if (cache.exists()) db.load(cache);
+//        return db;
+    }
 }
